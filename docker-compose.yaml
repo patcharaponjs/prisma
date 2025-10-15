@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:15
+    container_name: pg-prisma
+    restart: always
+    environment:
+      POSTGRES_USER: prisma_user
+      POSTGRES_PASSWORD: prisma_pass
+      POSTGRES_DB: prisma_db_new
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    container_name: adminer-prisma
+    restart: always
+    ports:
+      - "8080:8080" 
+    depends_on:
+      - db
+volumes:
+  pgdata:
